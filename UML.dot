@@ -1,0 +1,26 @@
+digraph UML {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.65];
+  node [shape=record, fontname="DejaVu Sans", fontsize=9, style=filled, fillcolor="#f5f8fc"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  Computer [label="{Computer|- name: String\\l- cpu: CPU\\l- ram: RAM\\l- storage: Storage\\l- poweredOn: boolean\\l- peripheralDevices: ArrayList<Connectable>\\l|+ Computer(name, cpu, ram, storage)\\l+ powerOn(): void\\l+ shutDown(): void\\l+ displaySpecifications(): void\\l+ replaceCPU(cpu): boolean\\l+ upgradeRAM(ram): boolean\\l+ replaceStorage(storage): boolean\\l+ connectPeripheral(device): boolean\\l+ disconnectPeripheral(index): boolean\\l+ displayConnectedDevices(): void\\l}"];
+  CPU [label="{CPU|- model: String\\l- cores: int\\l- clockSpeed: double\\l- accumulator: int\\l- programCounter: int\\l|+ CPU(model, cores, clockSpeed)\\l+ resetRegisters(): void\\l+ displaySpecifications(): void\\l}"];
+  RAM [label="{RAM|- totalCapacity: int\\l- usedMemory: int\\l|+ RAM(totalCapacity)\\l+ allocate(amount): boolean\\l+ release(amount): boolean\\l+ displaySpecifications(): void\\l}"];
+  Storage [label="{ABSTRACT Storage|- deviceName: String\\l- totalCapacity: int\\l- usedCapacity: int\\l|+ Storage(name, capacity)\\l+ abstract readData(amount): double\\l+ abstract writeData(amount): double\\l+ storeData(amount): boolean\\l+ removeData(amount): boolean\\l+ displaySpecifications(): void\\l+ abstract getTypeName(): String\\l}"];
+  HDD [label="{HDD| |+ HDD(name, capacity)\\l+ readData(amount): double\\l+ writeData(amount): double\\l+ getTypeName(): String\\l}"];
+  SSD [label="{SSD| |+ SSD(name, capacity)\\l+ readData(amount): double\\l+ writeData(amount): double\\l+ getTypeName(): String\\l}"];
+  Connectable [label="{INTERFACE Connectable| |+ getDeviceName(): String\\l+ isConnected(): boolean\\l+ connect(): boolean\\l+ disconnect(): boolean\\l+ displayDeviceInfo(): void\\l}"];
+  Printer [label="{Printer|- deviceName: String\\l- connected: boolean\\l|+ connect(): boolean\\l+ disconnect(): boolean\\l+ displayDeviceInfo(): void\\l}"];
+  Keyboard [label="{Keyboard|- deviceName: String\\l- connected: boolean\\l|+ connect(): boolean\\l+ disconnect(): boolean\\l+ displayDeviceInfo(): void\\l}"];
+  Main [label="{Main| |+ main(args): void\\l}"];
+  { rank=same; CPU; RAM; Storage; Connectable; }
+  { rank=same; HDD; SSD; Printer; Keyboard; }
+  HDD -> Storage [arrowhead=empty];
+  SSD -> Storage [arrowhead=empty];
+  Printer -> Connectable [style=dashed, arrowhead=empty];
+  Keyboard -> Connectable [style=dashed, arrowhead=empty];
+  Computer -> CPU [dir=both, arrowtail=odiamond, arrowhead=none, label="1"];
+  Computer -> RAM [dir=both, arrowtail=odiamond, arrowhead=none, label="1"];
+  Computer -> Storage [dir=both, arrowtail=odiamond, arrowhead=none, label="1"];
+  Computer -> Connectable [dir=both, arrowtail=odiamond, arrowhead=none, label="0..*"];
+  Main -> Computer [style=dashed, label="creates / uses"];
+}

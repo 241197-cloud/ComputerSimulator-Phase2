@@ -1,0 +1,29 @@
+PHASE 2 — SUGGESTED CONSOLE DEMONSTRATION
+
+Example setup:
+Computer name: Demo
+CPU model: Intel Core i5
+CPU cores: 4
+Clock speed (GHz): 3.2
+RAM capacity (MB): 8192
+Storage type: 1 (HDD)
+Storage device name: Seagate HDD
+Storage capacity (MB): 512000
+
+Suggested actions and expected behavior:
+1) Choose 1: computer power becomes ON.
+2) Choose 6 and enter 1024: RAM allocation succeeds.
+3) Choose 12 and enter 100 before writing: read is rejected because data is not stored yet.
+4) Choose 13 and enter 100: write succeeds; HDD estimated time is about 841.33 ms.
+5) Choose 12 and enter 100: read succeeds; HDD estimated time is about 841.33 ms.
+6) Choose 15, then Printer, then HP Laser: peripheral connects.
+7) Choose 15, then Keyboard, then Logitech: peripheral connects.
+8) Choose 17: both devices appear through Connectable references.
+9) Choose 16 and disconnect device 1: Printer is removed from the connected list.
+10) Choose 14 while ON and attempt RAM upgrade: rejected; hardware unchanged.
+11) Choose 2: computer becomes OFF.
+12) Choose 14, then 3, and create a replacement SSD: storage replacement succeeds.
+13) Choose 14, then 2, and enter a larger RAM capacity: RAM upgrade succeeds.
+14) Choose 1 and 3: specifications show the upgraded hardware.
+
+The exact times are calculated by the simplified formula documented in README.md.
