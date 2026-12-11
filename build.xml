@@ -1,0 +1,19 @@
+<project name="ComputerSimulator" default="jar" basedir=".">
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+    <target name="compile">
+        <mkdir dir="build/classes"/>
+        <javac srcdir="src" destdir="build/classes" includeantruntime="false" source="1.8" target="1.8" encoding="UTF-8"/>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="dist"/>
+        <jar destfile="dist/ComputerSimulator.jar" basedir="build/classes">
+            <manifest><attribute name="Main-Class" value="computersimulator.Main"/></manifest>
+        </jar>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="computersimulator.Main" classpath="build/classes" fork="true"/>
+    </target>
+</project>
